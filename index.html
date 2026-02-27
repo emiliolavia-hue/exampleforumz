@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dignus Group & BigChange | Operational Excellence & ROI</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,700;8..144,800&family=Inter:wght@400;500;600;700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bc-navy: #0A2240;
+            --bc-energy-blue: #0072CE;
+            --bc-green: #28E289;
+            --bc-orange: #FF6B00;
+            --bc-light-grey: #F4F4F8;
+            --bc-white: #FFFFFF;
+        }
+
+        html, body {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background-color: var(--bc-white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Flex', sans-serif;
+            font-weight: 800;
+        }
+
+        /* Presentation Layout Styles */
+        .presentation-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+        }
+
+        .slide {
+            height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            padding: 4rem 2rem;
+        }
+
+        .bg-navy { background-color: var(--bc-navy); }
+        .text-navy { color: var(--bc-navy); }
+        .bg-energy-blue { background-color: var(--bc-energy-blue); }
+        .text-energy-blue { color: var(--bc-energy-blue); }
+        .brand-gradient { background: linear-gradient(135deg, #0A2240 0%, #0072CE 100%); }
+        
+        /* Accents for Timeline */
+        .bg-orange-accent { background-color: var(--bc-orange); }
+        .bg-green-accent { background-color: var(--bc-green); }
+        .text-green-accent { color: var(--bc-green); }
+
+        .icon {
+            font-family: 'Material Symbols Outlined';
+            font-size: 24px;
+            vertical-align: middle;
+        }
+
+        /* Side Navigation */
+        #side-nav {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+        #side-nav ul { list-style: none; }
+        #side-nav li { margin: 15px 0; position: relative; }
+        #side-nav a {
+            display: block; width: 12px; height: 12px;
+            background-color: rgba(10, 34, 64, 0.3);
+            border-radius: 50%; transition: all 0.3s ease;
+        }
+        #side-nav a.active {
+            background-color: var(--bc-energy-blue);
+            transform: scale(1.6);
+        }
+        #side-nav .tooltip {
+            position: absolute; top: 50%; right: 30px;
+            transform: translateY(-50%); background-color: var(--bc-navy);
+            color: white; padding: 5px 12px; border-radius: 6px;
+            font-size: 12px; white-space: nowrap; opacity: 0;
+            visibility: hidden; transition: 0.3s;
+        }
+        #side-nav li:hover .tooltip { opacity: 1; visibility: visible; }
+
+        /* ROI Calculator Styles */
+        #roi { background-color: var(--bc-light-grey); }
+        .calculator-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            background-color: var(--bc-white);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .calculator-input { margin-bottom: 1.5rem; }
+        .calculator-input label { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 0.5rem; }
+        .calculator-input label span:last-child { color: var(--bc-energy-blue); }
+        input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; background: #e0e0e0; border-radius: 5px; outline: none; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: var(--bc-energy-blue); cursor: pointer; border-radius: 50%; }
+        .total-savings { font-size: 4rem; font-weight: 800; color: var(--bc-green); line-height: 1; margin: 1rem 0; }
+        
+        /* Donut Chart */
+        .donut-chart-container { position: relative; width: 220px; height: 220px; margin: 1.5rem auto; }
+        .donut-chart { transform: rotate(-90deg); border-radius: 50%; }
+        .donut-segment { fill: none; stroke-width: 20; transition: stroke-dashoffset 0.5s ease-in-out; }
+
+        /* Scroll Bounce */
+        .scroll-down {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            animation: bounce 2s infinite; opacity: 0.7;
+        }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);} 40% {transform: translateY(-10px) translateX(-50%);} 60% {transform: translateY(-5px) translateX(-50%);} }
+
+        .btn-orange { background-color: var(--bc-orange); color: white; transition: 0.3s; }
+        .btn-orange:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(255, 107, 0, 0.2); }
+
+        .industry-tag { font-style: italic; color: #64748b; font-size: 0.85rem; margin-bottom: 1rem; display: block; }
+        .case-logo { max-height: 40px; max-width: 160px; object-fit: contain; margin-bottom: 1rem; }
+        
+        .stat-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 1rem; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+        .stat-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; margin-bottom: 1rem; display: block; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 0.5rem; }
+        .stat-row { display: flex; align-items: center; margin-bottom: 0.75rem; }
+        .stat-row:last-child { margin-bottom: 0; }
+        .stat-icon { font-size: 1.8rem; margin-right: 0.75rem; color: var(--bc-energy-blue); }
+        .stat-val { font-size: 1.25rem; font-weight: 800; color: white; margin-right: 0.5rem; }
+        .stat-desc { font-size: 0.75rem; color: #cbd5e1; text-transform: uppercase; }
+
+        /* Connected Workflow Styles */
+        .workflow-node { transition: transform 0.3s ease, box-shadow 0.3s ease; z-index: 20; }
+        .workflow-node:hover { transform: scale(1.05) !important; box-shadow: 0 15px 30px rgba(0, 114, 206, 0.3); }
+
+        /* Gantt Chart Styles */
+        .gantt-bar { transition: all 0.3s ease-in-out; border-radius: 4px; }
+        .gantt-bar:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+        .gantt-bar.active { box-shadow: 0 0 0 3px #0072CE, 0 4px 12px rgba(0,0,0,0.15); transform: translateY(-2px); }
+
+        /* Network Visual Style */
+        .network-visual { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 2rem; text-align: center; display: flex; align-items: center; justify-content: center; }
+        .network-map-img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        /* Proposal Styles */
+        .proposal-wrapper { display: flex; flex-direction: column; align-items: center; margin-top: 2rem; }
+        .proposal-card { background-color: var(--bc-white); border-radius: 1rem; padding: 3rem 2rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1); border: 1px solid #e5e7eb; text-align: center; position: relative; max-width: 800px; width: 100%; }
+        .card-header { background-color: var(--bc-navy); color: white; padding: 1rem; font-size: 1rem; margin: -3rem -2rem 2rem -2rem; text-transform: uppercase; letter-spacing: 1px; border-radius: 0.75rem 0.75rem 0 0; }
+        .pricing-line { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px dashed #e2e8f0; display: grid; grid-template-columns: 2fr 1fr 1fr; text-align: left; align-items: center; }
+        .pricing-line span:last-child { text-align: right; font-weight: 700; }
+        .total-callout { background-color: var(--bc-navy); color: white; padding: 1.5rem; border-radius: 0.75rem; margin-top: 2rem; }
+        .total-price { font-size: 2.8rem; font-weight: 800; color: var(--bc-green); display: block; }
+        .indicative-note { font-size: 0.75rem; color: #cbd5e1; margin-top: 0.5rem; font-style: italic; display: block; }
+        .impl-callout { text-align: left; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 1rem; border-radius: 0.5rem; font-size: 0.9rem; color: #166534; }
+
+    </style>
+</head>
+<body>
+
+    <nav id="side-nav">
+        <ul>
+        </ul>
+    </nav>
+
+    <div class="presentation-container">
+        
+        <header id="home" class="slide brand-gradient text-white">
+            <div class="container mx-auto px-8 relative z-10 w-full text-center">
+                <div class="flex flex-col md:flex-row justify-center items-center mb-16 gap-8">
+                    <div class="bg-white p-3 rounded-xl shadow-lg"> <img src="https://dignus.group/wp-content/uploads/2022/08/Dignus-Group-Logo.png" alt="Dignus Group Logo" class="h-14">
+                    </div>
+                    <span class="text-4xl font-light">+</span>
+                    <img src="https://i.postimg.cc/ydbgqXFm/BigChange-White.png" alt="BigChange Logo" class="h-12">
+                </div>
+                <h1 class="text-5xl md:text-6xl font-black mb-6 leading-tight">Modernising Estates for <br><span class="text-green-400">Strategic Growth</span></h1>
+                <p class="text-xl opacity-90 mb-12 max-w-3xl mx-auto">Transforming the Estates operation into a true revenue-generating powerhouse by replacing manual Gantt charts with a unified "Operational Golden Thread."</p>
+                
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 inline-block text-left">
+                    <span class="block text-xs uppercase tracking-widest font-bold mb-4 opacity-70 text-center">Strategic Documents</span>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <a href="https://drive.google.com/file/d/1erFcjT_i4IGA7tU2xGxiP7/view?usp=sharing" target="_blank" class="btn-orange px-8 py-3 rounded-full font-bold flex items-center">
+                            <span class="icon mr-2">play_circle</span> Watch Demo Recording
+                        </a>
+                        <a href="https://docs.google.com/document/d/c/edit?usp=sharing" target="_blank" class="bg-white text-navy px-8 py-3 rounded-full font-bold flex items-center justify-center">
+                            Security Questionnaire
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-white text-4xl">keyboard_arrow_down</span></div>
+        </header>
+
+        <section id="discovery" class="slide bg-navy text-white">
+            <div class="container mx-auto px-8 max-w-6xl">
+                <div class="text-center mb-10">
+                    <span class="text-green-400 uppercase tracking-widest font-bold text-sm">Meeting 1: The Context</span>
+                    <h2 class="text-4xl font-bold text-white mt-2">Transforming Estates into Profit</h2>
+                    <div class="mt-4 flex justify-center gap-4 text-sm text-gray-300 bg-white/10 inline-flex px-6 py-2 rounded-full">
+                        <span class="flex items-center"><span class="icon text-energy-blue mr-1">person</span> James (FM Director)</span>
+                        <span class="flex items-center"><span class="icon text-energy-blue mr-1">person</span> Jody (Estates Manager)</span>
+                        <span class="flex items-center"><span class="icon text-energy-blue mr-1">person</span> Emilio (BigChange)</span>
+                    </div>
+                    <p class="text-gray-300 mt-6 max-w-3xl mx-auto">Dignus Group is well-oiled but needs to modernise its estates function to allow for external growth.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-xl hover:bg-white/10 transition-colors">
+                        <div class="flex items-start">
+                            <div class="bg-energy-blue/20 p-3 rounded-lg mr-4 text-energy-blue">
+                                <span class="icon">currency_pound</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">The Revenue Shift</h3>
+                                <p class="text-gray-300 text-sm">You plan to offer maintenance services to external customers (e.g., smaller care homes), which requires robust quoting and billing capabilities you currently lack.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-xl hover:bg-white/10 transition-colors">
+                        <div class="flex items-start">
+                            <div class="bg-orange-500/20 p-3 rounded-lg mr-4 text-orange-500">
+                                <span class="icon">build</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Manual Bottlenecks</h3>
+                                <p class="text-gray-300 text-sm">While your internal ticketing system works, it is open to human error and relies on manual interventions for "snagging" lists.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-xl hover:bg-white/10 transition-colors">
+                        <div class="flex items-start">
+                            <div class="bg-green-500/20 p-3 rounded-lg mr-4 text-green-500">
+                                <span class="icon">monitor_heart</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Asset Management</h3>
+                                <p class="text-gray-300 text-sm">You need to track life cycle costs and critical equipment status across 20+ properties to inform buyback and maintenance decisions.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-xl hover:bg-white/10 transition-colors">
+                        <div class="flex items-start">
+                            <div class="bg-purple-500/20 p-3 rounded-lg mr-4 text-purple-400">
+                                <span class="icon">inventory_2</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Stock Visibility</h3>
+                                <p class="text-gray-300 text-sm">There is a need to track van stock and critical equipment to ensure engineers have what they need, reducing non-productive time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-white text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <section id="business-case" class="slide bg-white">
+            <div class="container mx-auto px-8 max-w-6xl">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-bold text-navy">The Business Case for Dignus Group</h2>
+                    <p class="text-gray-600 mt-2">Three pillars to support your growth strategy.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    
+                    <div class="bg-gray-50 p-8 rounded-2xl border-t-8 border-energy-blue shadow-lg">
+                        <h3 class="text-xl font-bold text-navy uppercase tracking-wider mb-6 flex items-center"><span class="icon mr-2 text-energy-blue">currency_pound</span>Revenue</h3>
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-800 text-sm">External Markets</h4>
+                            <p class="text-xs text-gray-600 mt-1">Easily quote and invoice for maintenance work at other care homes, opening a new revenue stream.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Financial Integration</h4>
+                            <p class="text-xs text-gray-600 mt-1">Seamless real-time link to Sage ensures that as soon as a job is done, it's ready to be billed.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-8 rounded-2xl border-t-8 border-green-500 shadow-lg">
+                        <h3 class="text-xl font-bold text-navy uppercase tracking-wider mb-6 flex items-center"><span class="icon mr-2 text-green-500">inventory_2</span>Assets</h3>
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-800 text-sm">Van Stock</h4>
+                            <p class="text-xs text-gray-600 mt-1">Track stock usage per van to ensure critical equipment is always available for reactive calls.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Lifecycle Costing</h4>
+                            <p class="text-xs text-gray-600 mt-1">Monitor the total spend on assets over time to make smarter procurement decisions.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-8 rounded-2xl border-t-8 border-bc-orange shadow-lg">
+                        <h3 class="text-xl font-bold text-navy uppercase tracking-wider mb-6 flex items-center"><span class="icon mr-2 text-bc-orange">engineering</span>Operations</h3>
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-800 text-sm">Route Optimization</h4>
+                            <p class="text-xs text-gray-600 mt-1">Significantly reduce travel time between your properties in Chesterfield, Nottingham, and Leicester.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Job Packs</h4>
+                            <p class="text-xs text-gray-600 mt-1">Pre-load survey notes, schematics, and history into a job so the engineer arrives fully prepared.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-navy text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <section id="journey" class="slide bg-navy">
+            <div class="container mx-auto px-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Your Operation, Connected & Scalable</h2>
+                    <p class="text-gray-300 mt-2">A unified ecosystem backed by global infrastructure and sector expertise.</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="relative flex justify-center items-center"> 
+                        <div class="relative w-full max-w-md aspect-square">
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-energy-blue rounded-full flex items-center justify-center shadow-2xl z-10">
+                                <span class="icon text-white text-5xl animate-pulse">hub</span>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 w-px h-full -translate-y-1/2 bg-gray-600"></div>
+                            <div class="absolute top-1/2 left-1/2 h-px w-full -translate-x-1/2 bg-gray-600"></div>
+                            <div class="absolute top-0 left-0 w-full h-full">
+                                <div class="workflow-node bg-white p-6 rounded-2xl shadow-xl text-center w-48 absolute top-0 left-0 transform -translate-x-8 -translate-y-8 flex flex-col justify-center items-center">
+                                    <img src="https://iili.io/K19blbs.md.png" alt="CRM" class="h-24 mx-auto mb-3 object-contain">
+                                    <h3 class="text-xl font-bold text-navy">CRM</h3>
+                                </div>
+                                <div class="workflow-node bg-white p-6 rounded-2xl shadow-xl text-center w-48 absolute top-0 right-0 transform translate-x-8 -translate-y-8 flex flex-col justify-center items-center">
+                                    <img src="https://iili.io/K19b5gI.md.png" alt="Scheduling" class="h-24 mx-auto mb-3 object-contain">
+                                    <h3 class="text-xl font-bold text-navy">Scheduling</h3>
+                                </div>
+                                <div class="workflow-node bg-white p-6 rounded-2xl shadow-xl text-center w-48 absolute bottom-0 right-0 transform translate-x-8 translate-y-8 flex flex-col justify-center items-center">
+                                    <img src="https://iili.io/K19ba5X.md.png" alt="App" class="h-24 mx-auto mb-3 object-contain">
+                                    <h3 class="text-xl font-bold text-navy">Mobile App</h3>
+                                </div>
+                                <div class="workflow-node bg-white p-6 rounded-2xl shadow-xl text-center w-48 absolute bottom-0 left-0 transform -translate-x-8 translate-y-8 flex flex-col justify-center items-center">
+                                    <img src="https://iili.io/K1HdHYl.md.png" alt="Tracking" class="h-24 mx-auto mb-3 object-contain">
+                                    <h3 class="text-xl font-bold text-navy">Tracking</h3>
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="stat-box col-span-2 md:col-span-1">
+                            <span class="stat-label text-blue-300 border-blue-300/30">Simpro Group (Global)</span>
+                            <div class="stat-row">
+                                <span class="icon stat-icon">business_center</span>
+                                <div><div class="stat-val">24,000+</div><div class="stat-desc">Businesses Served</div></div>
+                            </div>
+                            <div class="stat-row">
+                                <span class="icon stat-icon">groups</span>
+                                <div><div class="stat-val">450,000+</div><div class="stat-desc">Users Worldwide</div></div>
+                            </div>
+                            <div class="stat-row">
+                                <span class="icon stat-icon">badge</span>
+                                <div><div class="stat-val">700+</div><div class="stat-desc">Employees</div></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-box col-span-2 md:col-span-1 bg-gradient-to-br from-white/10 to-transparent">
+                            <span class="stat-label text-green-400 border-green-400/30">BigChange (UK Focus)</span>
+                            <div class="stat-row">
+                                <span class="icon stat-icon text-green-400">groups</span>
+                                <div><div class="stat-val">250+</div><div class="stat-desc">Strong Team</div></div>
+                            </div>
+                            <div class="stat-row">
+                                <span class="icon stat-icon text-green-400">person_pin</span>
+                                <div><div class="stat-val">2,500+</div><div class="stat-desc">Customers</div></div>
+                            </div>
+                            <div class="stat-row">
+                                <span class="icon stat-icon text-green-400">support_agent</span>
+                                <div><div class="stat-val">70+</div><div class="stat-desc">NPS Score</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-white text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <section id="why-bigchange" class="slide bg-white">
+            <div class="container mx-auto px-8 max-w-6xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-navy">Why BigChange? The Strategic Advantage</h2>
+                    <p class="text-gray-600 mt-2">Connecting your specific operational pain points to our unique capabilities.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-red-100 p-3 rounded-full mr-4"><span class="icon text-red-500">priority_high</span></div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-500 uppercase">The Challenge</h4>
+                                <p class="font-bold text-navy">Leaky Revenue & Manual Finance</p>
+                            </div>
+                        </div>
+                        <div class="border-l-2 border-gray-200 pl-4 ml-6 mb-4">
+                            <p class="text-sm text-gray-600 italic">"We risk missing billable extras and spend too long re-keying data into Sage."</p>
+                        </div>
+                        <div class="flex items-center mt-6 bg-blue-50 p-4 rounded-xl">
+                            <span class="icon text-energy-blue text-3xl mr-3">sync_alt</span>
+                            <div>
+                                <h4 class="font-bold text-energy-blue text-sm uppercase">The BigChange Solution</h4>
+                                <strong class="block text-navy">Deep Sage 50 Integration</strong>
+                                <p class="text-xs text-gray-600 mt-1">We don't just export CSVs. Our native integration with Sage enables updates in real-time.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-red-100 p-3 rounded-full mr-4"><span class="icon text-red-500">schedule</span></div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-500 uppercase">The Challenge</h4>
+                                <p class="font-bold text-navy">The "Midlands Drive-Time" Drain</p>
+                            </div>
+                        </div>
+                        <div class="border-l-2 border-gray-200 pl-4 ml-6 mb-4">
+                            <p class="text-sm text-gray-600 italic">"Travel between our 20+ sites is eating into our engineer's productive day."</p>
+                        </div>
+                        <div class="flex items-center mt-6 bg-blue-50 p-4 rounded-xl">
+                            <span class="icon text-energy-blue text-3xl mr-3">alt_route</span>
+                            <div>
+                                <h4 class="font-bold text-energy-blue text-sm uppercase">The BigChange Solution</h4>
+                                <strong class="block text-navy">Intelligent Route Optimisation</strong>
+                                <p class="text-xs text-gray-600 mt-1">Our scheduling assistant suggests the 'Best Engineer' based on location and skill, slashing travel time by up to 20% immediately.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-red-100 p-3 rounded-full mr-4"><span class="icon text-red-500">gavel</span></div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-500 uppercase">The Challenge</h4>
+                                <p class="font-bold text-navy">Compliance & Snagging Gaps</p>
+                            </div>
+                        </div>
+                        <div class="border-l-2 border-gray-200 pl-4 ml-6 mb-4">
+                            <p class="text-sm text-gray-600 italic">"We rely on engineers remembering to fill out paper forms or take photos."</p>
+                        </div>
+                        <div class="flex items-center mt-6 bg-blue-50 p-4 rounded-xl">
+                            <span class="icon text-energy-blue text-3xl mr-3">lock</span>
+                            <div>
+                                <h4 class="font-bold text-energy-blue text-sm uppercase">The BigChange Solution</h4>
+                                <strong class="block text-navy">Mandatory Workflows</strong>
+                                <p class="text-xs text-gray-600 mt-1">The app literally locks the job until the risk assessment is signed and the 'After' photo is taken. 100% compliance, zero nagging.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-red-100 p-3 rounded-full mr-4"><span class="icon text-red-500">search_off</span></div>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-500 uppercase">The Challenge</h4>
+                                <p class="font-bold text-navy">Asset Blindspots</p>
+                            </div>
+                        </div>
+                        <div class="border-l-2 border-gray-200 pl-4 ml-6 mb-4">
+                            <p class="text-sm text-gray-600 italic">"We fix the same boiler twice without knowing the full history or cost."</p>
+                        </div>
+                        <div class="flex items-center mt-6 bg-blue-50 p-4 rounded-xl">
+                            <span class="icon text-energy-blue text-3xl mr-3">history_edu</span>
+                            <div>
+                                <h4 class="font-bold text-energy-blue text-sm uppercase">The BigChange Solution</h4>
+                                <strong class="block text-navy">Universal Asset History</strong>
+                                <p class="text-xs text-gray-600 mt-1">BigChange tracks the history of assets and equipment you own and manage. See every previous job, part used, and cost incurred, and make proactive data-driven replacement decisions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-navy text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <section id="network" class="slide bg-navy text-white">
+            <div class="container mx-auto px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 border-b-4 border-bc-orange inline-block pb-2">Scaling with Trusted Subcontractors</h2>
+                        <p class="text-lg text-gray-300 mb-8 opacity-90">The BigChange Network connects you with pre-approved providers regionally and nationwide, enabling Dignus Group to deliver work in your required format without the manual briefing overhead.</p>
+                        <ul class="list-none space-y-6">
+                            <li class="flex items-start">
+                                <span class="icon text-bc-orange mr-4 font-bold">check</span>
+                                <div><strong class="text-white block mb-1">Seamless Compliance:</strong> <span class="text-gray-400">Subcontractor job data flows into your system with your exact RAMS and photographic requirements.</span></div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="icon text-bc-orange mr-4 font-bold">check</span>
+                                <div><strong class="text-white block mb-1">Nationwide Reach:</strong> <span class="text-gray-400">Fulfill out-of-area maintenance or specialist M&E tasks instantly via a network of thousands of vetted operatives.</span></div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="network-visual bg-white/5 border border-white/10 rounded-2xl p-8 flex justify-center items-center">
+                        <img src="https://assets-global.website-files.com/652e90c1583f67a8de233f2d/6612c5ef80226d283b0b1706_65aa605895ef13791d5f9590_network%2520header.png" alt="BigChange Collaboration Network" class="network-map-img rounded-lg shadow-2xl transition-transform duration-500 hover:scale-105 hover:shadow-orange-500/20">
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-white text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <section id="social-proof" class="slide bg-white">
+            <div class="container mx-auto px-8">
+                <h2 class="text-4xl font-black text-navy mb-12 text-center">Empirical Success: The BigChange Impact</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-8 border border-gray-100 rounded-3xl bg-gray-50 flex flex-col h-full">
+                        <img src="https://th.bing.com/th/id/OIP.MetF1WoWFrzh27kdPmGzKwAAAA?w=202&h=50&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Precision FM" class="case-logo">
+                        <span class="industry-tag">Facilities Management & Building Services</span>
+                        <h4 class="text-energy-blue font-bold text-xl mb-4">99% SLA Achievement Rate</h4>
+                        <p class="text-gray-600 text-sm flex-grow">Achieved a 98% client retention rate by providing paperless transparency and hitting 95% of maintenance visits on time.</p>
+                        <a href="https://www.bigchange.com/success-stories/precision-fm-drives-sustainability-with-bigchange-field-service-tech" target="_blank" class="text-bc-orange font-bold mt-6 inline-block">Read Case Study →</a>
+                    </div>
+                    <div class="p-8 border border-gray-100 rounded-3xl bg-gray-50 flex flex-col h-full">
+                        <div class="font-black text-2xl text-navy mb-4">RFM<span class="text-energy-blue">GROUP</span></div>
+                        <span class="industry-tag">Integrated Facilities Management</span>
+                        <h4 class="text-energy-blue font-bold text-xl mb-4">Consolidated 4 Systems into 1 Hub</h4>
+                        <p class="text-gray-600 text-sm flex-grow">Underpinned massive growth by creating a "plug-and-play" operational framework for new acquisitions and scaling team capacity.</p>
+                        <a href="https://www.bigchange.com/success-stories/bigchange-equips-rfm-with-mobile-technology-to-underpin-business-expansion" target="_blank" class="text-bc-orange font-bold mt-6 inline-block">Read Case Study →</a>
+                    </div>
+                    <div class="p-8 border border-gray-100 rounded-3xl bg-gray-50 flex flex-col h-full">
+                        <img src="https://th.bing.com/th/id/OIP.4JmK6FJ7T13BoF-VPBQ86gHaCV?w=346&h=110&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Sherwoods" class="case-logo">
+                        <span class="industry-tag">Building Maintenance & Facilities Services</span>
+                        <h4 class="text-energy-blue font-bold text-xl mb-4">100% Evidential Job Records</h4>
+                        <p class="text-gray-600 text-sm flex-grow">Replaced 6 legacy systems with a single hub, delivering 100% audit accuracy for signatures and photos on every estates job.</p>
+                        <a href="https://www.bigchange.com/success-stories/sherwoods-builds-a-business-case-for-a-bigchange-one-stop-management-system" target="_blank" class="text-bc-orange font-bold mt-6 inline-block">Read Case Study →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-navy text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <section id="pricing" class="slide bg-gray-50">
+            <div class="container mx-auto px-8">
+                <h2 class="text-4xl font-bold text-navy text-center mb-8">Commercial Proposal: Investment Breakdown</h2>
+                <div class="proposal-wrapper">
+                    <div class="proposal-card">
+                        <div class="card-header">1. Licensing & Setup Costs</div>
+                        
+                        <div class="pricing-line font-bold text-gray-500 text-xs uppercase tracking-wider mb-2" style="border-bottom: 2px solid #e2e8f0;">
+                            <span>Item</span>
+                            <span class="text-center">Rate (Per Month)</span>
+                            <span>Total (Monthly)</span>
+                        </div>
+
+                        <div class="pricing-line">
+                            <span><strong>Admin Licences</strong> (Back-Office Management)</span>
+                            <span class="text-center text-sm">4 x £79.95</span>
+                            <span>£319.80</span>
+                        </div>
+
+                        <div class="pricing-line">
+                            <span><strong>Field Licences</strong> (Estates Team - BYOD)</span>
+                            <span class="text-center text-sm">10 x £79.95</span>
+                            <span>£799.50</span>
+                        </div>
+                        
+                        <div class="pricing-line">
+                            <span><strong>Sage 50 Integration</strong></span>
+                            <span class="text-center text-sm">£125.00</span>
+                            <span>£125.00</span>
+                        </div>
+
+                        <div class="pricing-line">
+                            <span><strong>Implementation & Ongoing Support</strong></span>
+                            <span class="text-center text-sm">£133.00</span>
+                            <span>£133.00</span>
+                        </div>
+                        
+                        <div class="impl-callout mt-6">
+                            <strong>3. Setup & Training Note:</strong>
+                            <p class="text-sm mt-2 text-gray-600">
+                                There are <strong>no upfront, one-off fees</strong> for training or implementation. Your monthly implementation fee covers the complete onboarding journey and ongoing technical support.
+                            </p>
+                        </div>
+
+                        <div class="total-callout">
+                            <span class="block text-xs uppercase tracking-widest opacity-80 mb-2">Total Monthly Investment</span>
+                            <span class="total-price">£1,377.30</span>
+                            <span class="indicative-note">Indicative pricing based on 4 Office / 10 Field Users.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-navy text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <section id="terms" class="slide bg-white">
+            <div class="container mx-auto px-8 max-w-6xl">
+                <h2 class="text-4xl font-bold text-navy text-center mb-12">Scalability & Agreement Structure</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 rounded-full bg-energy-blue flex items-center justify-center text-white mr-4">
+                                <span class="icon">trending_up</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-navy">2. Volume & Scalability</h3>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex">
+                                <span class="icon text-green-500 mr-3 mt-1">check_circle</span>
+                                <div>
+                                    <strong class="block text-navy">Negotiable Licensing</strong>
+                                    <p class="text-sm text-gray-600 mt-1">While we do not offer fixed volume discount tiers, our licence pricing is subject to discussion should BigChange be selected as your preferred operational partner.</p>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <span class="icon text-green-500 mr-3 mt-1">check_circle</span>
+                                <div>
+                                    <strong class="block text-navy">Seamless Scaling</strong>
+                                    <p class="text-sm text-gray-600 mt-1">Add new Field or Office licences instantly. Our infrastructure is built to support your growth trajectory, allowing you to seamlessly increase your user count to match new contract wins and operational expansion.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-navy p-8 rounded-2xl border border-gray-700 text-white">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-navy mr-4">
+                                <span class="icon">gavel</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">4. Payment Terms</h3>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex">
+                                <span class="icon text-bc-orange mr-3 mt-1">calendar_month</span>
+                                <div>
+                                    <strong class="block text-white">Contract Duration</strong>
+                                    <p class="text-sm text-gray-400 mt-1">We offer flexible commitment terms to suit your strategy:</p>
+                                    <div class="flex gap-2 mt-2">
+                                        <span class="bg-white/10 px-3 py-1 rounded text-xs font-bold border border-white/20">36 Months</span>
+                                        <span class="bg-white/10 px-3 py-1 rounded text-xs font-bold border border-white/20">60 Months</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <span class="icon text-bc-orange mr-3 mt-1">payments</span>
+                                <div>
+                                    <strong class="block text-white">Payment Structure</strong>
+                                    <p class="text-sm text-gray-400 mt-1">Costs are billed monthly via Direct Debit. Setup and implementation fees are amortised into the monthly cost, ensuring no large capital outlay upfront.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-navy text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <section id="timeline" class="slide">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="mb-4 text-center">
+                    <h2 class="text-4xl font-bold text-navy">5. Implementation Timeline</h2>
+                    <p class="text-gray-700 max-w-3xl mx-auto mt-4">A successful rollout depends on a strong partnership and a phased approach.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="grid grid-cols-12">
+                            <div class="col-span-3 space-y-2 pr-4 text-right text-sm font-semibold">
+                                <div class="h-12 flex items-center justify-end text-navy">Discovery &amp; Planning</div>
+                                <div class="h-12 flex items-center justify-end text-navy">Pilot Training &amp; Soft Go-Live</div>
+                                <div class="h-12 flex items-center justify-end text-navy">System Refinement &amp; Rollout</div>
+                                <div class="h-12 flex items-center justify-end text-navy">Full Go-Live</div>
+                                <div class="h-12 flex items-center justify-end text-navy">Post Go-Live Support</div>
+                            </div>
+                            <div class="col-span-9">
+                                <div class="grid grid-cols-6 gap-2 text-center text-xs font-bold text-navy mb-2">
+                                    <div>Month 1</div><div>Month 2</div><div>Month 3</div><div>Month 4</div><div>Month 5</div><div>Month 6</div>
+                                </div>
+                                <div class="relative space-y-2 text-white font-bold text-xs">
+                                    <div class="absolute inset-0 grid grid-cols-6 gap-2 border-l border-gray-200"><div class="border-r border-gray-200"></div><div class="border-r border-gray-200"></div><div class="border-r border-gray-200"></div><div class="border-r border-gray-200"></div><div class="border-r border-gray-200"></div></div>
+                                    <div class="h-12 relative "><div class="gantt-bar active cursor-pointer absolute top-2 left-0 w-1/6 h-8 bg-energy-blue flex items-center px-2" data-title="Discovery, Planning & System Configuration" data-timeline="Month 1" data-description="An intensive initial phase combining requirements gathering, workflow mapping, and the core system build."><span class="icon text-xs mr-1">manage_search</span><span class="hidden sm:inline">Discovery</span></div></div>
+                                    <div class="h-12 relative "><div class="gantt-bar cursor-pointer absolute top-2 h-8 bg-orange-accent flex items-center px-2" style="left: 16.66%; width: 16.66%" data-title="Pilot Training, Testing & Soft Go-Live" data-timeline="Month 2" data-description="Super users will be trained and will immediately begin using the system on selected live pilot contracts."><span class="icon text-xs mr-1">science</span><span class="hidden sm:inline">Pilot</span></div></div>
+                                    <div class="h-12 relative "><div class="gantt-bar cursor-pointer absolute top-2 h-8 bg-blue-400 flex items-center px-2" style="left: 33.33%; width: 16.66%" data-title="System Refinement & Full Training Rollout" data-timeline="Month 3" data-description="Feedback from the pilot phase is used for rapid system adjustments while a full-scale training program is executed for all remaining users."><span class="icon text-xs mr-1">model_training</span><span class="hidden sm:inline">Rollout</span></div></div>
+                                    <div class="h-12 relative "><div class="gantt-bar cursor-pointer absolute top-2 h-8 bg-green-accent text-navy flex items-center px-2" style="left: 33.33%; width: 16.66%" data-title="Full Go-Live" data-timeline="Month 3" data-description="BigChange becomes the primary job management system."><span class="icon text-xs mr-1">flag</span><span class="hidden sm:inline">Go-Live</span></div></div>
+                                    <div class="h-12 relative "><div class="gantt-bar cursor-pointer absolute top-2 h-8 bg-navy flex items-center px-2" style="left: 33.33%; width: 66.66%" data-title="Post Go-Live Support" data-timeline="From Month 3 Onwards" data-description="A period of hypercare support begins to ensure a smooth transition and focus on continuous improvement."><span class="icon text-xs mr-1">support_agent</span><span class="hidden sm:inline">Support</span></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="gantt-details-display" class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                        <h4 id="gantt-title" class="text-xl font-bold text-navy"></h4>
+                        <p id="gantt-timeline" class="font-semibold text-energy-blue my-2"></p>
+                        <p id="gantt-description" class="text-sm text-gray-700"></p>
+                    </div>
+                </div>
+                <div class="border-t mt-6 pt-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-4 rounded-lg shadow-lg text-center">
+                            <img src="https://i.postimg.cc/C5Tx2xqF/Implementation.png" alt="Onboarding" class="w-full h-32 object-cover rounded-md mb-2">
+                            <h4 class="text-lg font-bold text-navy mb-1">Dedicated Onboarding</h4>
+                            <p class="text-gray-700 text-xs">An Onboarding Manager will guide you through every step of the implementation process.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-lg text-center">
+                            <img src="https://iili.io/KGKGBLX.md.jpg" alt="Project Portal" class="w-full h-32 object-cover object-top rounded-md mb-2">
+                            <h4 class="text-lg font-bold text-navy mb-1">BigChange Project Portal</h4>
+                            <p class="text-gray-700 text-xs">Stay in control of your onboarding journey. Our dedicated project portal gives you a real-time view of your progress, so you always know where things stand.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-lg text-center">
+                            <img src="https://iili.io/KGKGnBn.md.jpg" alt="BigChange University" class="w-full h-32 object-cover object-top rounded-md mb-2">
+                            <h4 class="text-lg font-bold text-navy mb-1">BigChange University (BCU)</h4>
+                            <p class="text-gray-700 text-xs">Become a certified expert with our structured learning paths. Progress from Core to Expert level on the BigChange LMS System.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-navy text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <section id="support" class="slide bg-white overflow-hidden p-0 flex-col justify-start">
+            <div class="grid grid-cols-1 md:grid-cols-2 h-full items-center">
+                <div class="p-8 md:p-12 flex flex-col justify-center h-full">
+                    <div>
+                        <img src="https://iili.io/K1GQoEQ.md.png" alt="BigChange Logo" class="h-12 mb-4">
+                        <h2 class="text-4xl font-bold text-navy">6. Support Model</h2>
+                        <h3 class="text-2xl font-bold text-energy-blue mt-4">Real People, Real Support, Right Here in Leeds.</h3>
+                        <p class="text-gray-700 mt-4">
+                            We're incredibly proud that our entire support operation is based in our Leeds headquarters. When you need help, you're not talking to a chatbot or a remote call centre; you're speaking with a BigChange expert who understands your business. Our friendly, knowledgeable team is here for you 24/7, providing the award-winning support that UK businesses trust.</p>
+                        <div class="mt-6 space-y-3">
+                            <div class="flex items-center text-navy"><span class="icon text-2xl mr-3">phone_in_talk</span><span class="font-semibold">24/7 Phone, Email &amp; Live Chat</span></div>
+                            <div class="flex items-center text-navy"><span class="icon text-2xl mr-3">pin_drop</span><span class="font-semibold">Entirely based in our Leeds, UK HQ</span></div>
+                            <div class="flex items-center text-navy"><span class="icon text-2xl mr-3">school</span><span class="font-semibold">Expert, In-House and Fully Trained Team</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-full w-full hidden md:block">
+                    <img src="https://iili.io/KErc8eR.md.png" alt="BigChange UK Support Team" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-navy text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <section id="roi" class="slide bg-gray-50">
+            <div class="container mx-auto px-8">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-bold text-navy mb-2">Savings Calculator</h2>
+                    <p class="text-gray-600">Forecast the value of switching to BigChange. Pre-set with your profile.</p>
+                </div>
+                <div class="calculator-wrapper">
+                    <div class="calculator-inputs">
+                        <h3 class="text-xl font-bold text-navy mb-6">Dignus Profile</h3>
+                        <div class="calculator-input">
+                            <label for="engineers"><span>Field Engineers</span><span id="engineers-value">10</span></label>
+                            <input type="range" id="engineers" min="5" max="50" value="10">
+                        </div>
+                        <div class="calculator-input">
+                            <label for="jobsPerDay"><span>Jobs per Day</span><span id="jobsPerDay-value">4</span></label>
+                            <input type="range" id="jobsPerDay" min="1" max="10" value="4">
+                        </div>
+                        <div class="calculator-input">
+                            <label for="officeStaff"><span>Office Staff</span><span id="officeStaff-value">4</span></label>
+                            <input type="range" id="officeStaff" min="1" max="20" value="4">
+                        </div>
+                        <div class="calculator-input">
+                            <label for="officeSalary"><span>Office Staff Avg. Salary (£)</span><span id="officeSalary-value">£32,000</span></label>
+                            <input type="range" id="officeSalary" min="20000" max="60000" value="32000" step="1000">
+                        </div>
+                        <div class="mt-8 p-6 bg-gray-50 border border-gray-200 rounded-xl">
+                            <h4 class="font-bold text-navy mb-3">Key Assumptions</h4>
+                            <div class="grid grid-cols-2 gap-2 text-xs text-gray-500">
+                                <p>Field Efficiency: 15%</p>
+                                <p>Office Productivity: 20%</p>
+                                <p>Fuel Reduction: 12%</p>
+                                <p>Avg. Hourly Rate: £35</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="roi-results flex flex-col items-center">
+                        <h3 class="text-xl font-bold text-navy mb-2">Estimated Annual Savings</h3>
+                        <p class="total-savings" id="total-savings">£0</p>
+                        <div class="donut-chart-container">
+                            <svg class="donut-chart" width="100%" height="100%" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#e0e0e0" stroke-width="15"></circle>
+                                <circle id="donut-engineer" class="donut-segment" cx="50" cy="50" r="40" stroke-dasharray="0 251.2" stroke-dashoffset="0" stroke="var(--bc-energy-blue)"></circle>
+                                <circle id="donut-office" class="donut-segment" cx="50" cy="50" r="40" stroke-dasharray="0 251.2" stroke-dashoffset="0" stroke="var(--bc-green)"></circle>
+                                <circle id="donut-fuel" class="donut-segment" cx="50" cy="50" r="40" stroke-dasharray="0 251.2" stroke-dashoffset="0" stroke="var(--bc-orange)"></circle>
+                            </svg>
+                        </div>
+                        <div class="flex gap-4 mt-4 text-xs">
+                            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-energy-blue mr-1"></span>Field</span>
+                            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-green-500 mr-1"></span>Office</span>
+                            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-orange-500 mr-1"></span>Fuel</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 max-w-6xl mx-auto">
+                    <details class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <summary class="cursor-pointer font-bold text-navy">Calculation Breakdown</summary>
+                        <div class="mt-4 space-y-2 text-sm text-gray-600">
+                            <p id="engineer-calc-details"></p>
+                            <p id="office-calc-details"></p>
+                            <p id="fuel-calc-details"></p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            <div class="scroll-down"><span class="icon text-navy text-4xl">keyboard_arrow_down</span></div>
+        </section>
+
+        <footer id="contact" class="slide bg-navy text-white text-center">
+            <div class="container mx-auto px-8">
+                <h2 class="text-5xl font-black mb-6">Become Unstoppable with BigChange</h2>
+                <p class="text-xl opacity-90 mb-12">Building the operational backbone for Dignus Group's FM division's revenue transformation.</p>
+                <a href="mailto:emilio.lavia@bigchange.com?subject=Dignus Group Board Support" class="btn-orange py-4 px-10 rounded-full font-bold text-lg inline-block hover:shadow-lg transition">Contact Emilio at BigChange</a>
+                <div class="mt-12 opacity-50">
+                    <img src="https://i.postimg.cc/ydbgqXFm/BigChange-White.png" class="h-6 mx-auto mb-4" alt="BigChange">
+                    <p class="text-xs">© 2026 BigChange. Prepared specifically for James & Jody.</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.presentation-container');
+            const sections = document.querySelectorAll('.slide');
+            const navList = document.querySelector('#side-nav ul');
+
+            const sectionMap = {
+                'home': 'Home',
+                'discovery': 'Discovery',
+                'business-case': 'Business Case',
+                'journey': 'Connected',
+                'why-bigchange': 'Why BigChange',
+                'network': 'Subcontractors',
+                'social-proof': 'Empirical Success',
+                'pricing': 'Investment',
+                'terms': 'Terms',
+                'timeline': 'Timeline',
+                'support': 'UK Support',
+                'roi': 'ROI Calculator',
+                'contact': 'Contact'
+            };
+
+            Object.keys(sectionMap).forEach(id => {
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="#${id}" data-id="${id}"></a><span class="tooltip">${sectionMap[id]}</span>`;
+                navList.appendChild(li);
+            });
+
+            const navLinks = document.querySelectorAll('#side-nav a');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        navLinks.forEach(link => link.classList.toggle('active', link.dataset.id === id));
+                    }
+                });
+            }, { root: container, threshold: 0.5 });
+            sections.forEach(s => observer.observe(s));
+
+            // Calculator Enhancement
+            const inputs = ['engineers', 'jobsPerDay', 'officeStaff', 'officeSalary'];
+            const donutEng = document.getElementById('donut-engineer');
+            const donutOff = document.getElementById('donut-office');
+            const donutFuel = document.getElementById('donut-fuel');
+
+            function updateCalculator() {
+                const eng = parseInt(document.getElementById('engineers').value);
+                const jobs = parseInt(document.getElementById('jobsPerDay').value);
+                const off = parseInt(document.getElementById('officeStaff').value);
+                const sal = parseInt(document.getElementById('officeSalary').value);
+
+                document.getElementById('engineers-value').textContent = eng;
+                document.getElementById('jobsPerDay-value').textContent = jobs;
+                document.getElementById('officeStaff-value').textContent = off;
+                document.getElementById('officeSalary-value').textContent = '£' + sal.toLocaleString();
+
+                const engSaving = (8 * 0.15) * 35 * 252 * eng;
+                const offSaving = (sal * 0.20) * off;
+                const fuelSaving = (3500 * 0.12) * eng;
+                const total = engSaving + offSaving + fuelSaving;
+
+                document.getElementById('total-savings').textContent = '£' + Math.round(total).toLocaleString();
+
+                const circum = 251.2;
+                const ePct = engSaving / total;
+                const oPct = offSaving / total;
+                const fPct = fuelSaving / total;
+
+                donutEng.style.strokeDasharray = `${ePct * circum} ${circum}`;
+                donutOff.style.strokeDasharray = `${oPct * circum} ${circum}`;
+                donutOff.style.strokeDashoffset = -(ePct * circum);
+                donutFuel.style.strokeDasharray = `${fPct * circum} ${circum}`;
+                donutFuel.style.strokeDashoffset = -((ePct + oPct) * circum);
+
+                document.getElementById('engineer-calc-details').textContent = `Field: ${eng} engineers x 1.2 hrs saved/day @ £35/hr = £${Math.round(engSaving).toLocaleString()}/year.`;
+                document.getElementById('office-calc-details').textContent = `Office: ${off} staff x 20% admin time reduction = £${Math.round(offSaving).toLocaleString()}/year.`;
+                document.getElementById('fuel-calc-details').textContent = `Fuel: ${eng} vans x 12% reduction in mileage = £${Math.round(fuelSaving).toLocaleString()}/year.`;
+            }
+
+            inputs.forEach(id => document.getElementById(id).addEventListener('input', updateCalculator));
+            updateCalculator();
+
+            // Gantt Chart Logic
+            const ganttBars = document.querySelectorAll('.gantt-bar');
+            if (ganttBars.length > 0) {
+                const ganttTitle = document.getElementById('gantt-title');
+                const ganttTimeline = document.getElementById('gantt-timeline');
+                const ganttDescription = document.getElementById('gantt-description');
+                
+                const updateDetails = (bar) => {
+                    if(!bar || !ganttTitle) return;
+                    ganttTitle.textContent = bar.dataset.title;
+                    ganttTimeline.textContent = bar.dataset.timeline;
+                    ganttDescription.textContent = bar.dataset.description;
+                    
+                    ganttBars.forEach(b => b.classList.remove('active'));
+                    bar.classList.add('active');
+                };
+                
+                ganttBars.forEach(bar => bar.addEventListener('click', () => updateDetails(bar)));
+                // Initialize with active bar
+                const activeBar = document.querySelector('.gantt-bar.active');
+                if(activeBar) updateDetails(activeBar);
+            }
+        });
+    </script>
+</body>
+</html>
